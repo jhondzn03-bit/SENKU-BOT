@@ -36,7 +36,7 @@ let handler = async (m, { conn }) => {
 
     // 🔭 Encabezado
     let mensaje = [
-      `${d1}${d2}${d3} *LABORATORIO DE CUERVO GÃ‰MINIS – REGISTRO DE GRUPOS* ${d4}${d5}${d6}\n`,
+      `${d1}${d2}${d3} *LABORATORIO DE CUERVO GÃMINIS – REGISTRO DE GRUPOS* ${d4}${d5}${d6}\n`,
       `🧠 Total de grupos: *${groupIds.length}*`,
       `💬 Frase: _${frase}_`,
       `\n${d7} Analizando estructuras sociales... ${d8}\n`

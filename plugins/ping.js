@@ -1,47 +1,27 @@
-// 🎄 COMANDO: ping NAVIDAD ULTRA DECORADO
+// ✦ COMANDO: ping — TEMA ARCANOS · CUERVO GÉMINIS
 import moment from 'moment-timezone'
 
-// 🎁 100 DECORACIONES NAVIDEÑAS RANDOM
-const XMAS_DECO = [
-"🎄","🎁","✨","❄️","☃️","🎅","🦌","🔔","🌟","🧦","🍪","🥛","🕯️","⛄","🎀","🍬","🎆","🧚",
-"🌲","🎉","🍫","🎶","📯","🥁","🛷","🍎","🌌","❇️","🎊","🧸","🍰","🥧","🍷","🕯","🧣","🧤",
-"🌠","🏔️","❄","🌬️","🎇","🧁","🫖","🍵","🧂","🔮","🕯","🪄","🎭","🧵","🪢","🪅","🪔","💝",
-"🕊️","📦","🦙","🦊","🦝","🦢","🦉","🎐","🎗️","🎟️","🎫","🪙","💫","🎱","🎯","🛎️","🎞️",
-"📜","📖","📚","📘","📕","📗","📙","🕰️","⏳","💡","🔦","✨","⭐","🌟","🌈","💚","❤️","💛",
-"🤍","💖","💗","💞","💓","💟","☘️","🌿","🌺","🌸","🪷","🕊"
+const ARCANOS = [
+  { n: "0", nombre: "El Loco", frase: "Todo comienza con un salto al vacío." },
+  { n: "I", nombre: "El Mago", frase: "Lo que nombras, existe." },
+  { n: "II", nombre: "La Sacerdotisa", frase: "El silencio también responde." },
+  { n: "VI", nombre: "Los Enamorados", frase: "Dos voces, un mismo cuervo. Géminis." },
+  { n: "IX", nombre: "El Ermitaño", frase: "La luz se encuentra dentro." },
+  { n: "XI", nombre: "La Fuerza", frase: "La calma vence al rugido." },
+  { n: "XIII", nombre: "La Muerte", frase: "Lo que termina abre paso a lo nuevo." },
+  { n: "XVII", nombre: "La Estrella", frase: "Aun de noche, hay una guía." },
+  { n: "XVIII", nombre: "La Luna", frase: "Camina sin miedo en la oscuridad." },
+  { n: "XXI", nombre: "El Mundo", frase: "El círculo se cierra y vuelve a abrir." }
 ]
 
-// 🎄 100 BORDES NAVIDEÑOS RANDOM
-const XMAS_BORDES = [
-"🎄━━━━━━━━━━━━━━━━━━━━🎄","❄️━━━━━━━━━━━━━━━━━━━━❄️","🎁━━━━━━━━━━━━━━━━━━━━🎁","✨━━━━━━━━━━━━━━━━━━━━✨",
-"☃️━━━━━━━━━━━━━━━━━━━━☃️","🔔━━━━━━━━━━━━━━━━━━━━🔔","🌟━━━━━━━━━━━━━━━━━━━━🌟","🎅━━━━━━━━━━━━━━━━━━━━🎅",
-"🦌━━━━━━━━━━━━━━━━━━━━🦌","⛄━━━━━━━━━━━━━━━━━━━━⛄","🍬━━━━━━━━━━━━━━━━━━━━🍬","🎀━━━━━━━━━━━━━━━━━━━━🎀",
-"🧦━━━━━━━━━━━━━━━━━━━━🧦","🎉━━━━━━━━━━━━━━━━━━━━🎉","🍰━━━━━━━━━━━━━━━━━━━━🍰","🧁━━━━━━━━━━━━━━━━━━━━🧁",
-"📯━━━━━━━━━━━━━━━━━━━━📯","🥁━━━━━━━━━━━━━━━━━━━━🥁","🛷━━━━━━━━━━━━━━━━━━━━🛷","🌨️━━━━━━━━━━━━━━━━━━🌨️",
-"❇️━━━━━━━━━━━━━━━━━━━━❇️","🌠━━━━━━━━━━━━━━━━━━━━🌠","💝━━━━━━━━━━━━━━━━━━━━💝","💫━━━━━━━━━━━━━━━━━━━━💫",
-"🪔━━━━━━━━━━━━━━━━━━━━🪔","🕯️━━━━━━━━━━━━━━━━━━━━🕯️","🌌━━━━━━━━━━━━━━━━━━━━🌌","🎇━━━━━━━━━━━━━━━━━━━━🎇",
-"🎆━━━━━━━━━━━━━━━━━━━━🎆","🍎━━━━━━━━━━━━━━━━━━━━🍎","🍫━━━━━━━━━━━━━━━━━━━━🍫","🎶━━━━━━━━━━━━━━━━━━━━🎶",
-"🧣━━━━━━━━━━━━━━━━━━━━🧣","🧤━━━━━━━━━━━━━━━━━━━━🧤","📦━━━━━━━━━━━━━━━━━━━━📦","🦙━━━━━━━━━━━━━━━━━━━━🦙",
-"🦝━━━━━━━━━━━━━━━━━━━━🦝","🦊━━━━━━━━━━━━━━━━━━━━🦊","🦉━━━━━━━━━━━━━━━━━━━━🦉","📘━━━━━━━━━━━━━━━━━━━━📘",
-"📗━━━━━━━━━━━━━━━━━━━━📗","📙━━━━━━━━━━━━━━━━━━━━📙","📜━━━━━━━━━━━━━━━━━━━━📜","🪄━━━━━━━━━━━━━━━━━━━━🪄",
-"🎱━━━━━━━━━━━━━━━━━━━━🎱","🛎️━━━━━━━━━━━━━━━━━━━━🛎️","🧵━━━━━━━━━━━━━━━━━━━━🧵","🪢━━━━━━━━━━━━━━━━━━━━🪢",
-"🌲━━━━━━━━━━━━━━━━━━━━🌲","🎊━━━━━━━━━━━━━━━━━━━━🎊","🪅━━━━━━━━━━━━━━━━━━━━🪅","📖━━━━━━━━━━━━━━━━━━━━📖",
-"🧚━━━━━━━━━━━━━━━━━━━━🧚","🪙━━━━━━━━━━━━━━━━━━━━🪙","💖━━━━━━━━━━━━━━━━━━━━💖","💗━━━━━━━━━━━━━━━━━━━━💗",
-"💞━━━━━━━━━━━━━━━━━━━━💞","💓━━━━━━━━━━━━━━━━━━━━💓","❤️━━━━━━━━━━━━━━━━━━━━❤️","💚━━━━━━━━━━━━━━━━━━━━💚",
-"🤍━━━━━━━━━━━━━━━━━━━━🤍","🕊️━━━━━━━━━━━━━━━━━━━━🕊️","✨❄️✨❄️✨","🎄✨🎁✨🎄","❄️☃️❄️☃️❄️","🎀💝🎀💝🎀",
-"🌟🎄🌟🎄🌟","🌨️🎅🌨️🎅🌨️","🎁🔔🎁🔔🎁","❄️✨❄️✨❄️","☃️🎄☃️🎄☃️","🎅🎁🎅🎁🎅","🎄❄️🎄❄️🎄",
-"✨🧦✨🧦✨","🦌🌟🦌🌟🦌","🍬🎄🍬🎄🍬","🎀☃️🎀☃️🎀","🎄🎄🎄🎄🎄","⭐❄️⭐❄️⭐","🎅✨🎅✨🎅"
-]
-
-// Randomizador
-const deco = () => XMAS_DECO[Math.floor(Math.random() * XMAS_DECO.length)]
-const border = () => XMAS_BORDES[Math.floor(Math.random() * XMAS_BORDES.length)]
+const arcano = () => ARCANOS[Math.floor(Math.random() * ARCANOS.length)]
+const LINEA = "────────── ✦ ──────────"
+const LINEA2 = "✦ ─────────────────── ✦"
 
 let handler = async (m, { conn }) => {
   try {
-    await m.react(deco()) // reacción navideña random
-
-    const botName = typeof global.botname === 'string' ? global.botname : 'SantaBot'
+    const a = arcano()
+    const botName = typeof global.botname === 'string' ? global.botname : 'Cuervo Géminis'
     const uptimeSec = process.uptime()
     const hours = Math.floor(uptimeSec / 3600)
     const minutes = Math.floor((uptimeSec % 3600) / 60)
@@ -49,32 +29,30 @@ let handler = async (m, { conn }) => {
     const uptimeStr = `${hours}h ${minutes}m ${seconds}s`
     const now = moment().tz('America/Bogota').format('YYYY-MM-DD HH:mm:ss')
 
-    // 🎄 TEXTO FULL ULTRA NAVIDEÑO
-    const txt = `
-${border()}
-${deco()} *🎅 𝗘𝗦𝗧𝗔𝗗𝗢 𝗡𝗔𝗩𝗜𝗗𝗘𝗡̃𝗢 𝗗𝗘𝗟 𝗕𝗢𝗧 🎄* ${deco()}
-${border()}
+    const txt = `${LINEA}
 
-${deco()} *Nombre:* ${botName}  
-${deco()} *Tiempo activo:* ${uptimeStr}  
-${deco()} *Hora navideña:* ${now}  
+  🖤  ESTADO DEL BOT  ♊
+  Arcano ${a.n} · ${a.nombre}
 
-${border()}
-${deco()} “La Navidad no es una fecha… ¡es una chispa en el corazón!” — 🎅✨
-${border()}
-    `.trim()
+${LINEA}
 
-    const buttons = [
-      { buttonId: '.menu', buttonText: { displayText: `${deco()} 𝕸𝖊𝖓𝖚́ 𝕹𝖆𝖛𝖎𝖉𝖊𝖓̃𝖔 🎄` }, type: 1 },
-      { buttonId: '.code', buttonText: { displayText: `${deco()} 𝕾𝖊𝖗 𝕾𝖚𝖇𝖇𝖔𝖙 🎁` }, type: 1 }
-    ]
+  Nombre   · ${botName}
+  Activo   · ${uptimeStr}
+  Hora     · ${now}
+
+${LINEA2}
+  “${a.frase}”
+${LINEA}`
 
     const sentMsg = await conn.sendMessage(
       m.chat,
       {
         text: txt,
-        footer: `${deco()} 𝙏𝙖𝙡𝙡𝙚𝙧 𝙉𝙖𝙫𝙞𝙙𝙚𝙣̃𝙤 𝙙𝙚 SUNKU 🎅`,
-        buttons,
+        footer: "Cuervo Géminis · Arcanos",
+        buttons: [
+          { buttonId: '.menu', buttonText: { displayText: 'Abrir menú' }, type: 1 },
+          { buttonId: '.ping', buttonText: { displayText: 'Ping' }, type: 1 }
+        ],
         headerType: 1
       },
       { quoted: m }
@@ -89,12 +67,9 @@ ${border()}
       }
     }, 2 * 60 * 1000)
 
-    await m.react('✅')
-
   } catch (err) {
     console.error(err)
-    await m.react('💥')
-    conn.reply(m.chat, `${deco()} 🎄 *Error navideño inesperado*`, m)
+    conn.reply(m.chat, 'Error inesperado en el ping.', m)
   }
 }
 
