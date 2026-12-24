@@ -69,7 +69,7 @@ No pienso tocarlo.`,
     await conn.reply(
       m.chat,
       `💥 *Expulsión completada.*  
-Senku ha aplicado la ley de la ciencia:  
+Cuervo GÃ©minis ha aplicado la ley de la ciencia:  
 *"La incompetencia se elimina del grupo."* 🧬  
 
 👋 Adiós, @${user.split('@')[0]}!`,

@@ -5,7 +5,8 @@ let handler = async (m, { conn, text }) => {
   const msg = decodeURIComponent(rawMsg)
 
   // 🛰️ Canal oficial donde se publicará el mensaje
-  const channelJid = '120363399729727124@newsletter'
+  const channelJid = String(global.idcanal || '').endsWith('@newsletter') ? global.idcanal : null
+  if (!channelJid) return m.reply('⚠️ El canal aún no está listo. Intenta de nuevo en un momento.')
 
   try {
     await conn.sendMessage(channelJid, {

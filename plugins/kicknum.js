@@ -39,7 +39,7 @@ let handler = async (m, { conn, args, participants }) => {
 
   await m.react('✅')
   await conn.sendMessage(m.chat, {
-    text: `✅ *Operación completada.*\n🧠 *Senku ha restablecido el equilibrio del grupo.*`
+    text: `✅ *Operación completada.*\n🧠 *Cuervo GÃ©minis ha restablecido el equilibrio del grupo.*`
   })
 }
 

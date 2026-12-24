@@ -1,5 +1,5 @@
 // 🧠 COMANDO: google
-// ⚗️ “Con el poder de la ciencia, la información del mundo está al alcance de un clic.” — Senku Ishigami
+// ⚗️ “Con el poder de la ciencia, la información del mundo está al alcance de un clic.” — Cuervo GÃ©minis Ishigami
 
 import axios from 'axios'
 
@@ -16,7 +16,7 @@ let handler = async (m, { conn, text, usedPrefix }) => {
   let intento = 0
   const maxIntentos = 3
 
-  await m.reply(`🧬 *Analizando la red mundial de datos...*\n\n🌐 Consultando Google a través del laboratorio de Senku.\n> “Cada bit de información es una molécula de conocimiento.” ⚗️`)
+  await m.reply(`🧬 *Analizando la red mundial de datos...*\n\n🌐 Consultando Google a través del laboratorio de Cuervo GÃ©minis.\n> “Cada bit de información es una molécula de conocimiento.” ⚗️`)
 
   while (intento < maxIntentos && !data) {
     try {
@@ -42,7 +42,7 @@ let handler = async (m, { conn, text, usedPrefix }) => {
     mensaje += `\n🔹 *${r.title}*\n${r.snippet ? r.snippet : ''}\n🌐 ${r.link}\n`
   }
 
-  mensaje += `\n───────────────────────\n💡 *“La curiosidad es la chispa que enciende el progreso.” — Senku Ishigami* ⚗️`
+  mensaje += `\n───────────────────────\n💡 *“La curiosidad es la chispa que enciende el progreso.” — Cuervo GÃ©minis Ishigami* ⚗️`
 
   await conn.sendMessage(m.chat, { text: mensaje }, { quoted: m })
   await m.react('✅')

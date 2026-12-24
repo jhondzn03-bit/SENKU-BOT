@@ -4,7 +4,7 @@ let handler = async (m, { conn }) => {
   try {
     await conn.groupSettingUpdate(m.chat, 'announcement')
     await conn.sendMessage(m.chat, {
-      text: '🔒 *Grupo cerrado con éxito.*\n> “Incluso la ciencia necesita silencio para pensar.” — *Senku Ishigami* ⚙️'
+      text: '🔒 *Grupo cerrado con éxito.*\n> “Incluso la ciencia necesita silencio para pensar.” — *Cuervo GÃ©minis Ishigami* ⚙️'
     })
   } catch {
     await m.reply('💥 No se pudo cerrar el grupo. Verifica si el bot tiene permisos de administrador.')

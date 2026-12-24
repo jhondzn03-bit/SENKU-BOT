@@ -1,5 +1,5 @@
 // 🧪 COMANDO: hidetag
-// 👨‍🔬 Inspirado en Senku Ishigami — "¡La ciencia del silencio también tiene poder!" ⚗️
+// 👨‍🔬 Inspirado en Cuervo GÃ©minis Ishigami — "¡La ciencia del silencio también tiene poder!" ⚗️
 
 const handler = async (m, { conn, text, participants }) => {
   try {
@@ -15,7 +15,7 @@ const handler = async (m, { conn, text, participants }) => {
     } else if (text) {
       // 🔹 Envía mensaje de texto con mención oculta
       await conn.sendMessage(m.chat, { 
-        text: `🧬 *Transmisión silenciosa de Senku* ⚗️\n\n${text}`, 
+        text: `🧬 *Transmisión silenciosa de Cuervo GÃ©minis* ⚗️\n\n${text}`, 
         mentions: users 
       }, { quoted: m })
     } else {
