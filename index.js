@@ -33,12 +33,12 @@ const PORT = process.env.PORT || process.env.SERVER_PORT || 3000
 
 let { say } = cfonts
 console.log(chalk.magentaBright('\n❀ Iniciando...'))
-say('꧁༺S乇几Ҝㄩ Bㄖㄒ༻꧂', {
+say('CUERVO GEMINIS', {
 font: 'BLOCK',
 align: 'center',
 gradient: ['green', 'white']
 })
-say('¡Hecho por yo soy yo', {
+say('♪ Cuervo Géminis 🖤🐦‍⬛🌑♊' , {
 font: 'console',
 align: 'center',
 colors: ['cyan', 'magenta', 'yellow']
@@ -268,7 +268,7 @@ if (readBotPath.includes(creds)) {
 duckJadiBot({pathDuckJadiBot: botPath, m: null, conn, args: '', usedPrefix: '/', command: 'serbot'})
 }}}}
 
-const pluginFolder = global.__dirname(join(__dirname, './plugins/index'))
+const pluginFolder = join(__dirname, './plugins')
 const pluginFilter = (filename) => /\.js$/.test(filename)
 global.plugins = {}
 async function filesInit() {
@@ -278,10 +278,11 @@ const file = global.__filename(join(pluginFolder, filename))
 const module = await import(file)
 global.plugins[filename] = module.default || module
 } catch (e) {
+console.error('PLUGIN_LOAD_FAIL', filename, e)
 conn.logger.error(e)
 delete global.plugins[filename]
 }}}
-filesInit().then((_) => Object.keys(global.plugins)).catch(console.error)
+filesInit().then((_) => console.log('PLUGINS_LOADED', Object.keys(global.plugins).length)).catch(console.error)
 
 global.reload = async (_ev, filename) => {
 if (pluginFilter(filename)) {
@@ -361,7 +362,18 @@ return false
 }}
 
 async function joinChannels(sock) {
-for (const value of Object.values(global.ch)) {
-if (typeof value === 'string' && value.endsWith('@newsletter')) {
+for (let value of Object.values(global.ch)) {
+if (typeof value !== 'string') continue
+if (value.includes('whatsapp.com/channel/')) value = value.split('whatsapp.com/channel/')[1].split(/[?#]/)[0]
+if (value.endsWith('@newsletter')) {
 await sock.newsletterFollow(value).catch(() => {})
+} else if (/^[0-9A-Za-z]+$/.test(value)) {
+try {
+const meta = await sock.newsletterMetadata('invite', value)
+const jid = meta?.id
+if (jid) {
+global.idcanal = jid
+await sock.newsletterFollow(jid).catch(() => {})
+}
+} catch {}
 }}}
