@@ -24,7 +24,7 @@ async function makeFkontak(customImageUrl) {
     ].join('\n')
 
     return {
-      key: { participants: '0@s.whatsapp.net', remoteJid: 'status@broadcast', fromMe: false, id: 'CONTACT-CUERVO GÃ‰MINIS' },
+      key: { participants: '0@s.whatsapp.net', remoteJid: 'status@broadcast', fromMe: false, id: 'CONTACT-CUERVO GÃMINIS' },
       message: {
         contactMessage: {
           displayName: 'Laboratorio Cuervo GÃ©minis',
@@ -84,7 +84,7 @@ const handler = async (m, { conn, participants, usedPrefix }) => {
 
     // texto limpio: sin saltos extraños ni espacios al inicio/final
     const message = [
-      "〔 ⚗️ LABORATORIO DE CUERVO GÃ‰MINIS ⚗️ 〕",
+      "〔 ⚗️ LABORATORIO DE CUERVO GÃMINIS ⚗️ 〕",
       "│ 🧠 Estado del experimento: ESTABLE",
       "",
       `│ 🔹 Bot Principal: 1`,
