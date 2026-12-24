@@ -8,8 +8,9 @@ global.botNumber = ""
 global.owner = ["573133374132" , "51900373696", "50375638328"]
 global.suittag = [""]
 global.prems = []
-global.id_canal = ["120363399729727124@newsletter"]
-global.name_canal = ["Cuervo Géminis"]
+global.id_canal = ["0029VbEKhxPEgGfPhSS86s2m"]
+global.name_canal = ["♊ Cuervo Géminis 🖤🐦‍⬛🌑"]
+global.canal = "https://whatsapp.com/channel/0029VbEKhxPEgGfPhSS86s2m"
 global.rcanal = true
 
 global.libreria = "𝐁𝐑𝐀𝐈𝐋𝐄𝐘𝐒"
@@ -23,7 +24,7 @@ global.mayapi = 'https://mayapi.ooguy.com'
 global.rapidapiKey = 'af11563abemshfa1b96b74c5d44ep1dcb7ajsnb5ab0d38ef96'
 global.ffstalk_key = 'fgsiapi-2d090761-6d'
 global.ch = {
-ch1: "120363399729727124@newsletter"
+ch1: "0029VbEKhxPEgGfPhSS86s2m"
 }
 
 global.api = "free_key"
@@ -32,7 +33,7 @@ export const defaultSettings = {
     botname: "Cuervo Géminis",
     textbot: "Cuervo Géminis",
     dev: "Cuervo Géminis",
-    author: "yo soy yo",
+    author: "Cuervo Géminis 🖤🐦‍⬛🌑♊",
     etiqueta: "Cuervo Géminis",
     currency: "1",
     banner: "https://files.catbox.moe/v8bvm3.jpg",

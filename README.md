@@ -1,41 +1,39 @@
 <div align="center">
 
-# 🧪⚡ SENKU-BOT ⚡🧪
-### *¡La ciencia lo puede todo!* 
+# 🖤🐦‍⬛🌑♊ CUERVO GÉMINIS 🖤🐦‍⬛🌑♊
+### *El cuervo vigila. El gemelo responde.*
 
 <p align="center">
 <img src="https://img.shields.io/badge/Node.js-18%2B-green?style=flat&logo=node.js" />
 <img src="https://img.shields.io/badge/Baileys-Latest-blue?style=flat" />
 <img src="https://img.shields.io/badge/Status-Online-success?style=flat" />
-<img src="https://img.shields.io/badge/Ciencia-10000%25-brightgreen?style=flat" />
+<img src="https://img.shields.io/badge/Tema-Cuervo%20G%C3%A9minis-000000?style=flat" />
 </p>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/ABSphreak/ABSphreak/master/gifs/Ghost.gif" width="200" />
-</p>
+---
 
---- 
+### 🖤 Bienvenido
 
-### 🧬 Bienvenido al Laboratorio
+**Cuervo Géminis** es un bot de WhatsApp basado en Baileys. Automatiza procesos, gestiona grupos y te acompaña en tu día a día.
 
-**SENKU-BOT** es una herramienta desarrollada para WhatsApp basada en la lógica y el pensamiento científico de *Senku Ishigami*. Automatiza procesos, gestiona grupos y facilita la vida en tu aldea digital.
+📢 **Canal oficial:** https://whatsapp.com/channel/0029VbEKhxPEgGfPhSS86s2m
 
---- 
+---
 
-### 🧪 Funciones Principales
+### 🐦‍⬛ Funciones Principales
 
 • **Sistema Modular:** Comandos organizados mediante plugins.
 • **Multimedia:** Descarga de audio/video (TikTok, IG, FB).
 • **Gestión:** Herramientas completas para moderar grupos.
 • **Rendimiento:** Optimizado para operar 24/7 sin colapsar.
 
---- 
+---
 
 ### ⚙️ Instalación Rápida
 
 #### PC (Linux/Windows)
 ```bash
-git clone https://github.com/Andresv27728/SENKU-BOT
+git clone https://github.com/jhondzn03-bit/SENKU-BOT
 cd SENKU-BOT
 npm install
 npm start
@@ -46,31 +44,29 @@ npm start
 termux-setup-storage
 pkg update && pkg upgrade
 pkg install git nodejs ffmpeg imagemagick libwebp -y
-git clone https://github.com/Andresv27728/SENKU-BOT
+git clone https://github.com/jhondzn03-bit/SENKU-BOT
 cd SENKU-BOT
 npm install
 npm start
 ```
 
---- 
+---
 
 ### 📂 Arquitectura del Sistema
 
-*   `index.js`: El reactor principal, inicializa el servidor.
-*   `handler.js`: El cerebro, procesa los mensajes y eventos.
+*   `index.js`: Inicializa el bot y la conexión.
+*   `handler.js`: Procesa los mensajes y eventos.
 *   `lib/`: Bibliotecas de funciones esenciales.
-*   `plugins/`: Aquí reside la lógica aplicada de cada comando.
+*   `plugins/`: Lógica de cada comando.
 
 ---
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=00ff00&width=435&lines=¡La+ciencia+lo+puede+todo!;%22El+progreso+humano+es+una+serie+de+experimentos.%22" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=9B59B6&width=435&lines=🖤+Cuervo+G%C3%A9minis+🐦‍⬛🌑♊;El+cuervo+vigila%2C+el+gemelo+responde." alt="Typing SVG" />
 </p>
 
-> 🔬 ¡Haz tuya la ciencia!
-
-<a href="https://wa.me/573133374132">
-  <img src="https://img.shields.io/badge/Soporte-WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white">
+<a href="https://wa.me/50375638328">
+  <img src="https://img.shields.io/badge/Owner-WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white">
 </a>
 
 </div>
