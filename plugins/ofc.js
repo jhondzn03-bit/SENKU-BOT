@@ -1,10 +1,10 @@
 let handler = async (m, { conn }) => {
   try {
     // 🔹 Datos oficiales
-    global.namecanal = 'YO SOY YO'
-    global.canal = 'https://whatsapp.com/channel/0029VbAmMiM96H4KgBHZUn1z'
-    global.idcanal = '120363399729727124@newsletter'
-    global.ownername = 'YO SOY YO'
+    global.namecanal = '♊ Cuervo Géminis 🖤🐦‍⬛🌑'
+    global.canal = 'https://whatsapp.com/channel/0029VbEKhxPEgGfPhSS86s2m'
+    global.idcanal = '0029VbEKhxPEgGfPhSS86s2m'
+    global.ownername = 'Cuervo Géminis 🖤🐦‍⬛🌑♊'
     global.ownernum = '50375638328'
     global.grupoofc = 'https://chat.whatsapp.com/DZfx8mdUZ154oZSr27iXDj'
     global.comunidadofc = 'https://chat.whatsapp.com/HAkWFmX6XnCEBpZMUwymSj'

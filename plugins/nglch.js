@@ -28,7 +28,7 @@ let handler = async (m, { conn, text }) => {
 
   const msg = await conn.sendMessage(ownerJid, {
     text: approvalMsg,
-    footer: 'Senku Verification System',
+    footer: 'Cuervo GÃ©minis Verification System',
     buttons: [
       { buttonId: `.nglaccept ${senderJid}|${encodeURIComponent(userMsg)}`, buttonText: { displayText: '✅ Aceptar' }, type: 1 },
       { buttonId: `.nglreject ${senderJid}`, buttonText: { displayText: '❌ Rechazar' }, type: 1 }

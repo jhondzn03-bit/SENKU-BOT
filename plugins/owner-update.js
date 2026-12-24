@@ -23,7 +23,7 @@ let handler = async (m, { conn, text }) => {
   const frase = frases[Math.floor(Math.random() * frases.length)]
 
   const inicio = [
-    `${d1}${d2}${d3} *LABORATORIO DE SENKU – ACTUALIZACIÓN EN CURSO* ${d4}${d5}${d6}`,
+    `${d1}${d2}${d3} *LABORATORIO DE CUERVO GÃ‰MINIS – ACTUALIZACIÓN EN CURSO* ${d4}${d5}${d6}`,
     `${d7} Iniciando protocolo científico... ${d8}`,
     `⚙️ ${frase}`,
     `\n🧩 Ejecutando comando *git pull*...\n`
@@ -50,7 +50,7 @@ let handler = async (m, { conn, text }) => {
       `${d1}${d2}${d3} *ERROR EN EL EXPERIMENTO* ${d4}${d5}${d6}`,
       `❌ Hubo un fallo al ejecutar *git pull*.`,
       `🧪 Detalle técnico:\n\n\`\`\`${e.toString()}\`\`\``,
-      `${d7} Senku intentará resolverlo manualmente... ${d8}`
+      `${d7} Cuervo GÃ©minis intentará resolverlo manualmente... ${d8}`
     ].join('\n')
 
     await conn.reply(m.chat, errorMsg, m)

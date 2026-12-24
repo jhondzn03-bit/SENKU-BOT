@@ -22,7 +22,7 @@ let handler = async (m, { conn, text }) => {
 ┃ 🧠 *Contenido:*
 ┃ ${anonMsg}
 ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯
-👨‍🔬 “¡La información es poder, incluso en el anonimato!” – Senku
+👨‍🔬 “¡La información es poder, incluso en el anonimato!” – Cuervo GÃ©minis
 `.trim()
 
   try {

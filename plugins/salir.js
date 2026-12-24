@@ -1,7 +1,7 @@
 let handler = async (m, { conn, args, text, command }) => {
   // Solo para el dueño del bot
   if (!global.owner.includes(m.sender.split('@')[0])) {
-    return m.reply('🧠 *Acceso denegado.* Solo Senku (el propietario) puede ejecutar este comando.')
+    return m.reply('🧠 *Acceso denegado.* Solo Cuervo GÃ©minis (el propietario) puede ejecutar este comando.')
   }
 
   const groupId = m.chat
