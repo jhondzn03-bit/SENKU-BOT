@@ -196,7 +196,28 @@ user.name = nuevo
 const chat = global.db.data.chats[m.chat]
 const setting = global.db.data.settings[this.user.jid]
   
-const isROwner = [...global.owner.map((number) => number)].map(v => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net").includes(m.sender)
+let __senderResolved = m.sender
+if (typeof __senderResolved === "string" && __senderResolved.endsWith("@lid")) {
+try {
+const __lid = __senderResolved.split("@")[0]
+const __revPath = `./${global.sessions}/lid-mapping-${__lid}_reverse.json`
+if (fs.existsSync(__revPath)) {
+const __phone = JSON.parse(fs.readFileSync(__revPath, "utf-8"))
+if (__phone) __senderResolved = String(__phone).replace(/[^0-9]/g, "") + "@s.whatsapp.net"
+}
+} catch {}
+}
+const __ownerJids = global.owner.map((number) => String(number).replace(/[^0-9]/g, "") + "@s.whatsapp.net")
+let isROwner = __ownerJids.includes(m.sender) || __ownerJids.includes(__senderResolved)
+if (!isROwner && typeof m.sender === "string" && m.sender.endsWith("@lid")) {
+const __lidNum = m.sender.split("@")[0]
+for (const __o of global.owner) {
+const __fwdPath = `./${global.sessions}/lid-mapping-${String(__o).replace(/[^0-9]/g, "")}.json`
+try {
+if (fs.existsSync(__fwdPath) && String(JSON.parse(fs.readFileSync(__fwdPath, "utf-8"))) === __lidNum) { isROwner = true; break }
+} catch {}
+}
+}
 const isOwner = isROwner || m.fromMe
 const isPrems = isROwner || global.prems.map(v => v.replace(/[^0-9]/g, "") + "@s.whatsapp.net").includes(m.sender) || user.premium == true
 
@@ -218,9 +239,22 @@ if (m.isBaileys) return
 m.exp += Math.ceil(Math.random() * 10)
 let usedPrefix
 
-const groupMetadata = m.isGroup ? { ...(conn.chats[m.chat]?.metadata || await this.groupMetadata(m.chat).catch(_ => null) || {}), ...(((conn.chats[m.chat]?.metadata || await this.groupMetadata(m.chat).catch(_ => null) || {}).participants) && { participants: ((conn.chats[m.chat]?.metadata || await this.groupMetadata(m.chat).catch(_ => null) || {}).participants || []).map(p => ({ ...p, id: p.jid, jid: p.jid, lid: p.lid })) }) } : {}
+const __rawMeta = m.isGroup ? (conn.chats[m.chat]?.metadata || await this.groupMetadata(m.chat).catch(_ => null) || {}) : {}
+const groupMetadata = m.isGroup ? { ...__rawMeta, participants: (__rawMeta.participants || []).map(p => {
+const __pid = typeof p.id === "string" ? p.id : ""
+const __pn = p.phoneNumber || p.jid || (__pid.endsWith("@s.whatsapp.net") ? __pid : undefined)
+const __lid = p.lid || (__pid.endsWith("@lid") ? __pid : undefined)
+const __jid = __pn || __lid || __pid || undefined
+return { ...p, id: __jid, jid: __jid, lid: __lid, phoneNumber: __pn, admin: p.admin }
+}) } : {}
 const participants = ((m.isGroup ? groupMetadata.participants : []) || []).map(participant => ({ id: participant.jid, jid: participant.jid, lid: participant.lid, admin: participant.admin }))
-const userGroup = (m.isGroup ? participants.find((u) => conn.decodeJid(u.jid) === m.sender) : {}) || {}
+const __matchSender = (u) => {
+if (!u) return false
+const __cands = [u.jid, u.lid].filter(Boolean).map(x => conn.decodeJid(String(x)))
+const __mine = [m.sender, __senderResolved].filter(Boolean)
+return __cands.some(c => __mine.includes(c))
+}
+const userGroup = (m.isGroup ? participants.find(__matchSender) : {}) || {}
 const botGroup = (m.isGroup ? participants.find((u) => conn.decodeJid(u.jid) == this.user.jid) : {}) || {}
 const isRAdmin = userGroup?.admin == "superadmin" || false
 const isAdmin = isRAdmin || userGroup?.admin == "admin" || false
@@ -296,8 +330,10 @@ continue
 if (typeof plugin !== "function") {
 continue
 }
-if ((usedPrefix = (match[0] || "")[0])) {
-const noPrefix = m.text.replace(usedPrefix, "")
+const __pfx = (match[0] || "")[0] || ""
+if (__pfx || /^[a-zA-Z0-9áéíóúñ]/i.test(m.text)) {
+usedPrefix = __pfx
+const noPrefix = __pfx ? m.text.replace(usedPrefix, "") : m.text
 let [command, ...args] = noPrefix.trim().split(" ").filter(v => v)
 args = args || []
 let _args = noPrefix.trim().split(" ").slice(1)
