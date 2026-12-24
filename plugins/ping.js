@@ -1,1 +1,105 @@
-// placeholder
+// 🎄 COMANDO: ping NAVIDAD ULTRA DECORADO
+import moment from 'moment-timezone'
+
+// 🎁 100 DECORACIONES NAVIDEÑAS RANDOM
+const XMAS_DECO = [
+"🎄","🎁","✨","❄️","☃️","🎅","🦌","🔔","🌟","🧦","🍪","🥛","🕯️","⛄","🎀","🍬","🎆","🧚",
+"🌲","🎉","🍫","🎶","📯","🥁","🛷","🍎","🌌","❇️","🎊","🧸","🍰","🥧","🍷","🕯","🧣","🧤",
+"🌠","🏔️","❄","🌬️","🎇","🧁","🫖","🍵","🧂","🔮","🕯","🪄","🎭","🧵","🪢","🪅","🪔","💝",
+"🕊️","📦","🦙","🦊","🦝","🦢","🦉","🎐","🎗️","🎟️","🎫","🪙","💫","🎱","🎯","🛎️","🎞️",
+"📜","📖","📚","📘","📕","📗","📙","🕰️","⏳","💡","🔦","✨","⭐","🌟","🌈","💚","❤️","💛",
+"🤍","💖","💗","💞","💓","💟","☘️","🌿","🌺","🌸","🪷","🕊"
+]
+
+// 🎄 100 BORDES NAVIDEÑOS RANDOM
+const XMAS_BORDES = [
+"🎄━━━━━━━━━━━━━━━━━━━━🎄","❄️━━━━━━━━━━━━━━━━━━━━❄️","🎁━━━━━━━━━━━━━━━━━━━━🎁","✨━━━━━━━━━━━━━━━━━━━━✨",
+"☃️━━━━━━━━━━━━━━━━━━━━☃️","🔔━━━━━━━━━━━━━━━━━━━━🔔","🌟━━━━━━━━━━━━━━━━━━━━🌟","🎅━━━━━━━━━━━━━━━━━━━━🎅",
+"🦌━━━━━━━━━━━━━━━━━━━━🦌","⛄━━━━━━━━━━━━━━━━━━━━⛄","🍬━━━━━━━━━━━━━━━━━━━━🍬","🎀━━━━━━━━━━━━━━━━━━━━🎀",
+"🧦━━━━━━━━━━━━━━━━━━━━🧦","🎉━━━━━━━━━━━━━━━━━━━━🎉","🍰━━━━━━━━━━━━━━━━━━━━🍰","🧁━━━━━━━━━━━━━━━━━━━━🧁",
+"📯━━━━━━━━━━━━━━━━━━━━📯","🥁━━━━━━━━━━━━━━━━━━━━🥁","🛷━━━━━━━━━━━━━━━━━━━━🛷","🌨️━━━━━━━━━━━━━━━━━━🌨️",
+"❇️━━━━━━━━━━━━━━━━━━━━❇️","🌠━━━━━━━━━━━━━━━━━━━━🌠","💝━━━━━━━━━━━━━━━━━━━━💝","💫━━━━━━━━━━━━━━━━━━━━💫",
+"🪔━━━━━━━━━━━━━━━━━━━━🪔","🕯️━━━━━━━━━━━━━━━━━━━━🕯️","🌌━━━━━━━━━━━━━━━━━━━━🌌","🎇━━━━━━━━━━━━━━━━━━━━🎇",
+"🎆━━━━━━━━━━━━━━━━━━━━🎆","🍎━━━━━━━━━━━━━━━━━━━━🍎","🍫━━━━━━━━━━━━━━━━━━━━🍫","🎶━━━━━━━━━━━━━━━━━━━━🎶",
+"🧣━━━━━━━━━━━━━━━━━━━━🧣","🧤━━━━━━━━━━━━━━━━━━━━🧤","📦━━━━━━━━━━━━━━━━━━━━📦","🦙━━━━━━━━━━━━━━━━━━━━🦙",
+"🦝━━━━━━━━━━━━━━━━━━━━🦝","🦊━━━━━━━━━━━━━━━━━━━━🦊","🦉━━━━━━━━━━━━━━━━━━━━🦉","📘━━━━━━━━━━━━━━━━━━━━📘",
+"📗━━━━━━━━━━━━━━━━━━━━📗","📙━━━━━━━━━━━━━━━━━━━━📙","📜━━━━━━━━━━━━━━━━━━━━📜","🪄━━━━━━━━━━━━━━━━━━━━🪄",
+"🎱━━━━━━━━━━━━━━━━━━━━🎱","🛎️━━━━━━━━━━━━━━━━━━━━🛎️","🧵━━━━━━━━━━━━━━━━━━━━🧵","🪢━━━━━━━━━━━━━━━━━━━━🪢",
+"🌲━━━━━━━━━━━━━━━━━━━━🌲","🎊━━━━━━━━━━━━━━━━━━━━🎊","🪅━━━━━━━━━━━━━━━━━━━━🪅","📖━━━━━━━━━━━━━━━━━━━━📖",
+"🧚━━━━━━━━━━━━━━━━━━━━🧚","🪙━━━━━━━━━━━━━━━━━━━━🪙","💖━━━━━━━━━━━━━━━━━━━━💖","💗━━━━━━━━━━━━━━━━━━━━💗",
+"💞━━━━━━━━━━━━━━━━━━━━💞","💓━━━━━━━━━━━━━━━━━━━━💓","❤️━━━━━━━━━━━━━━━━━━━━❤️","💚━━━━━━━━━━━━━━━━━━━━💚",
+"🤍━━━━━━━━━━━━━━━━━━━━🤍","🕊️━━━━━━━━━━━━━━━━━━━━🕊️","✨❄️✨❄️✨","🎄✨🎁✨🎄","❄️☃️❄️☃️❄️","🎀💝🎀💝🎀",
+"🌟🎄🌟🎄🌟","🌨️🎅🌨️🎅🌨️","🎁🔔🎁🔔🎁","❄️✨❄️✨❄️","☃️🎄☃️🎄☃️","🎅🎁🎅🎁🎅","🎄❄️🎄❄️🎄",
+"✨🧦✨🧦✨","🦌🌟🦌🌟🦌","🍬🎄🍬🎄🍬","🎀☃️🎀☃️🎀","🎄🎄🎄🎄🎄","⭐❄️⭐❄️⭐","🎅✨🎅✨🎅"
+]
+
+// Randomizador
+const deco = () => XMAS_DECO[Math.floor(Math.random() * XMAS_DECO.length)]
+const border = () => XMAS_BORDES[Math.floor(Math.random() * XMAS_BORDES.length)]
+
+let handler = async (m, { conn }) => {
+  try {
+    await m.react(deco()) // reacción navideña random
+
+    const botName = typeof global.botname === 'string' ? global.botname : 'SantaBot'
+    const uptimeSec = process.uptime()
+    const hours = Math.floor(uptimeSec / 3600)
+    const minutes = Math.floor((uptimeSec % 3600) / 60)
+    const seconds = Math.floor(uptimeSec % 60)
+    const uptimeStr = `${hours}h ${minutes}m ${seconds}s`
+    const now = moment().tz('America/Bogota').format('YYYY-MM-DD HH:mm:ss')
+
+    // 🎄 TEXTO FULL ULTRA NAVIDEÑO
+    const txt = `
+${border()}
+${deco()} *🎅 𝗘𝗦𝗧𝗔𝗗𝗢 𝗡𝗔𝗩𝗜𝗗𝗘𝗡̃𝗢 𝗗𝗘𝗟 𝗕𝗢𝗧 🎄* ${deco()}
+${border()}
+
+${deco()} *Nombre:* ${botName}  
+${deco()} *Tiempo activo:* ${uptimeStr}  
+${deco()} *Hora navideña:* ${now}  
+
+${border()}
+${deco()} “La Navidad no es una fecha… ¡es una chispa en el corazón!” — 🎅✨
+${border()}
+    `.trim()
+
+    const buttons = [
+      { buttonId: '.menu', buttonText: { displayText: `${deco()} 𝕸𝖊𝖓𝖚́ 𝕹𝖆𝖛𝖎𝖉𝖊𝖓̃𝖔 🎄` }, type: 1 },
+      { buttonId: '.code', buttonText: { displayText: `${deco()} 𝕾𝖊𝖗 𝕾𝖚𝖇𝖇𝖔𝖙 🎁` }, type: 1 }
+    ]
+
+    const sentMsg = await conn.sendMessage(
+      m.chat,
+      {
+        text: txt,
+        footer: `${deco()} 𝙏𝙖𝙡𝙡𝙚𝙧 𝙉𝙖𝙫𝙞𝙙𝙚𝙣̃𝙤 𝙙𝙚 SUNKU 🎅`,
+        buttons,
+        headerType: 1
+      },
+      { quoted: m }
+    )
+
+    // Auto-borrado
+    setTimeout(async () => {
+      try {
+        await conn.sendMessage(m.chat, { delete: sentMsg.key })
+      } catch (e) {
+        console.log('⚠️ No se pudo borrar el mensaje de ping:', e)
+      }
+    }, 2 * 60 * 1000)
+
+    await m.react('✅')
+
+  } catch (err) {
+    console.error(err)
+    await m.react('💥')
+    conn.reply(m.chat, `${deco()} 🎄 *Error navideño inesperado*`, m)
+  }
+}
+
+handler.help = ['ping']
+handler.tags = ['info']
+handler.command = ['ping', 'p']
+
+export default handler
