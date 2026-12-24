@@ -17,17 +17,17 @@ async function makeFkontak(customImageUrl) {
     const vcard = [
       'BEGIN:VCARD',
       'VERSION:3.0',
-      'N:Senku;;;',
-      'FN:Laboratorio Senku',
-      'TEL;type=CELL;type=VOICE;waid=YO SOY YO:573133374132',
+      'N:Cuervo GÃ©minis;;;',
+      'FN:Laboratorio Cuervo GÃ©minis',
+      'TEL;type=CELL;type=VOICE;waid=Cuervo GÃ©minis:573133374132',
       'END:VCARD'
     ].join('\n')
 
     return {
-      key: { participants: '0@s.whatsapp.net', remoteJid: 'status@broadcast', fromMe: false, id: 'CONTACT-SENKU' },
+      key: { participants: '0@s.whatsapp.net', remoteJid: 'status@broadcast', fromMe: false, id: 'CONTACT-CUERVO GÃ‰MINIS' },
       message: {
         contactMessage: {
-          displayName: 'Laboratorio Senku',
+          displayName: 'Laboratorio Cuervo GÃ©minis',
           vcard,
           jpegThumbnail: thumb
         }
@@ -84,7 +84,7 @@ const handler = async (m, { conn, participants, usedPrefix }) => {
 
     // texto limpio: sin saltos extraños ni espacios al inicio/final
     const message = [
-      "〔 ⚗️ LABORATORIO DE SENKU ⚗️ 〕",
+      "〔 ⚗️ LABORATORIO DE CUERVO GÃ‰MINIS ⚗️ 〕",
       "│ 🧠 Estado del experimento: ESTABLE",
       "",
       `│ 🔹 Bot Principal: 1`,
@@ -97,7 +97,7 @@ const handler = async (m, { conn, participants, usedPrefix }) => {
       "━━━━━━━━━━━━━━━━━━━━━━",
       "🧪 “Con 10 mil millones de % de determinación,",
       "la ciencia siempre prevalecerá.”",
-      "– Senku Ishigami 🧠"
+      "– Cuervo GÃ©minis Ishigami 🧠"
     ].join("\n")
 
     // crear contacto falso con la imagen que tú configures

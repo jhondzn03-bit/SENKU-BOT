@@ -32,7 +32,7 @@ let handler = async function (m, { conn, groupMetadata }) {
   const frase = frasesSenku[Math.floor(Math.random() * frasesSenku.length)]
 
   const encabezado = [
-    `${d1}${d2}${d3} *LABORATORIO DE SENKU* ${d4}${d5}${d6}`,
+    `${d1}${d2}${d3} *LABORATORIO DE CUERVO GÃ‰MINIS* ${d4}${d5}${d6}`,
     `🧠 ${frase}`,
     `${d7} Analizando estructura social del grupo... ${d8}\n`
   ].join('\n')
@@ -75,7 +75,7 @@ let handler = async function (m, { conn, groupMetadata }) {
     encabezado,
     tarjetas.join('\n\n'),
     `\n${d1}${d2}${d3} *Análisis completado con éxito.* ${d4}${d5}${d6}`,
-    `⚛️ “La humanidad se levanta con ciencia.” – Senku Ishigami`
+    `⚛️ “La humanidad se levanta con ciencia.” – Cuervo GÃ©minis Ishigami`
   ].join('\n')
 
   const mencionados = participantes.map(p => p.id).filter(Boolean)
